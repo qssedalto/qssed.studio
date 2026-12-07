@@ -93,6 +93,21 @@ export default {
 async function routeStudioRequest(request, env, ctx) {
   let url = new URL(request.url);
   let pathname = url.pathname;
+  // Public, fixed-target music share link; no user-controlled redirect destination.
+  if (url.hostname === "r.music.qsseda.com" && pathname === "/12/7/26/playback") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+    }
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: "https://music.apple.com/cn/album/playback-single/6831913874",
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer"
+      }
+    });
+  }
+
   const workHost = isWorkSubdomainRequest(request);
   // Capability pages are intentionally separate from the authenticated editor
   // shell. A token alone never bypasses the editing or WebSocket ACL.
