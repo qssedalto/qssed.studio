@@ -75,6 +75,10 @@
   ],
   "routes": [
     {
+      "pattern": "r.music.qsseda.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "qsseda.com/*",
       "zone_name": "qsseda.com"
     },
