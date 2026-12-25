@@ -37,3 +37,6 @@ References:
 - https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/
 - https://developers.cloudflare.com/workers-ai/models/bge-m3/
 - https://supabase.com/docs/guides/ai/hybrid-search
+
+### Chat archive export compatibility
+Known Markdown exports with title/id/create_time/update_time front matter preserve conversation metadata. Assistant-only fenced JSON objects with a query field are conservatively treated as possible tool traces and excluded from retrieval; original bytes are retained. Historical citation/image markers are normalized in indexed chunks, not raw messages; unresolved attachments are not evidence. Unzip archives privately outside the public repository before import; macOS metadata directories are ignored. Synthetic tests only. No private conversation text is committed.

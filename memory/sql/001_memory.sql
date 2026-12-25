@@ -15,7 +15,7 @@ create table memory.archives (
 );
 create table memory.conversations (
  id uuid primary key default gen_random_uuid(), owner_id uuid not null, archive_id uuid not null,
- title text not null, started_at timestamptz, unique(owner_id,id),
+ title text not null, started_at timestamptz, source_id text, source_updated_at timestamptz, unique(owner_id,id),
  foreign key(owner_id,archive_id) references memory.archives(owner_id,id) on delete cascade
 );
 create table memory.messages (
