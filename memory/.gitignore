@@ -1,0 +1,12 @@
+data/
+private/
+exports/
+*.jsonl
+*.dump
+*.sql.gz
+.dev.vars*
+.env*
+!.env.example
+node_modules/
+.wrangler/
+dist/

@@ -1,0 +1,17 @@
+{
+  "name": "qsseda-memory",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {
+    "MEMORY_ENABLED": "false",
+    "RESOURCE_URL": "https://memory.qsseda.com/mcp",
+    "ISSUER": "https://auth.qsseda.com",
+    "ALLOW_CLOUD_EMBEDDINGS": "false"
+  }
+  // Before deployment, add AI binding, cache-disabled Hyperdrive binding MEMORY_DB,
+  // and the custom_domain route. See README. No production route by default.
+}
